@@ -70,4 +70,5 @@ if (process.env.GITHUB_STEP_SUMMARY) {
     '## Sources requiring review', '', 'Record | Result | HTTP | Site', '---|---|---|---', ...rows, ''
   ].join('\n'));
 }
-if(report.some(r=>r.result==='unavailable')) process.exitCode=1;
+// Sites that refuse bots (403, 429) or are down for now are listed above. Only a page that is gone fails the run.
+if(report.some(r=>[404,410,'ENOTFOUND'].includes(r.status))) process.exitCode=1;
